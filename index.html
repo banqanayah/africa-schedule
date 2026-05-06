@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Sunday/Wednesday Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5D77A;
+    --dark: #0D1117;
+    --dark2: #161B22;
+    --dark3: #21262D;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --sun: #F0A500;
+    --wed: #3B82F6;
+    --primary-pill: #1A3A2A;
+    --primary-text: #4ADE80;
+    --backup-pill: #1E2A3A;
+    --backup-text: #93C5FD;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  header p {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Filter Tabs */
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    animation: fadeDown 0.7s 0.15s ease both;
+  }
+
+  .filter-btn {
+    padding: 8px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--dark3);
+    background: var(--dark2);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+  /* Month Groups */
+  .month-group {
+    max-width: 780px;
+    margin: 0 auto 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .month-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    border-bottom: 1px solid var(--dark3);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--dark2);
+    border: 1px solid var(--dark3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 70px 1fr 1fr;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .card.sunday::before { background: var(--sun); }
+  .card.wednesday::before { background: var(--wed); }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #30363D;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .card.hidden { display: none; }
+
+  /* Date Block */
+  .date-block {
+    text-align: center;
+  }
+
+  .date-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .day-badge {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .sunday .day-badge { background: rgba(240,165,0,0.15); color: var(--sun); }
+  .wednesday .day-badge { background: rgba(59,130,246,0.15); color: var(--wed); }
+
+  /* Role columns */
+  .role-col { display: flex; flex-direction: column; gap: 4px; }
+
+  .role-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .captain-name {
+    font-size: 0.93rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .primary-name { background: var(--primary-pill); color: var(--primary-text); }
+  .backup-name  { background: var(--backup-pill);  color: var(--backup-text); }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .card { grid-template-columns: 60px 1fr; gap: 12px; }
+    .card .role-col:last-child { grid-column: 2; }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .month-group:nth-child(1) { animation-delay: 0.1s; }
+  .month-group:nth-child(2) { animation-delay: 0.2s; }
+  .month-group:nth-child(3) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Africa Sunday / Wednesday</h1>
+  <p>Weekly Schedule &nbsp;·&nbsp; 1:00 – 3:00 PM EST</p>
+  <div class="divider"></div>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filter('all', this)">All</button>
+  <button class="filter-btn" onclick="filter('sunday', this)">Sundays</button>
+  <button class="filter-btn" onclick="filter('wednesday', this)">Wednesdays</button>
+</div>
+
+<div id="schedule"></div>
+
+<script>
+const data = [
+  { date:"May 3",  day:"Sunday",    primary:"Captain Select Yehoshua", backup:"Captain Banqanayah" },
+  { date:"May 6",  day:"Wednesday", primary:"Captain Yawanathan",       backup:"Captain Immanuel" },
+  { date:"May 10", day:"Sunday",    primary:"Captain Lemuel",           backup:"Captain Select Yehoshua" },
+  { date:"May 13", day:"Wednesday", primary:"Captain Immanuel",         backup:"Captain Select Jeroham" },
+  { date:"May 17", day:"Sunday",    primary:"Captain Banqanayah",       backup:"Captain Lemuel" },
+  { date:"May 20", day:"Wednesday", primary:"Captain Select Jeroham",   backup:"Captain Uri" },
+  { date:"May 24", day:"Sunday",    primary:"Captain Select Yehoshua",  backup:"Captain Banqanayah" },
+  { date:"May 27", day:"Wednesday", primary:"Captain Uri",              backup:"Captain Lemuel" },
+  { date:"May 31", day:"Sunday",    primary:"Captain Josiah",           backup:"Captain Select Yehoshua" },
+  { date:"Jun 3",  day:"Wednesday", primary:"Captain Lemuel",           backup:"Captain Select Jeroham" },
+  { date:"Jun 7",  day:"Sunday",    primary:"Captain Banqanayah",       backup:"Captain Josiah" },
+  { date:"Jun 10", day:"Wednesday", primary:"Captain Immanuel",         backup:"Captain Uri" },
+  { date:"Jun 14", day:"Sunday",    primary:"Captain Na'am",            backup:"Captain Banqanayah" },
+  { date:"Jun 17", day:"Wednesday", primary:"Captain Uri",              backup:"Captain Select Jeroham" },
+  { date:"Jun 21", day:"Sunday",    primary:"Captain Josiah",           backup:"Captain Select Yehoshua" },
+  { date:"Jun 24", day:"Wednesday", primary:"Captain Immanuel",         backup:"Captain Uri" },
+  { date:"Jun 28", day:"Sunday",    primary:"Captain Banqanayah",       backup:"Captain Josiah" },
+  { date:"Jul 1",  day:"Wednesday", primary:"Captain Azariyah",         backup:"Captain Select Jeroham" },
+  { date:"Jul 5",  day:"Sunday",    primary:"Captain Select Yehoshua",  backup:"Captain Na'am" },
+  { date:"Jul 8",  day:"Wednesday", primary:"Captain Uri",              backup:"Captain Immanuel" },
+  { date:"Jul 12", day:"Sunday",    primary:"Captain Josiah",           backup:"Captain Select Yehoshua" },
+  { date:"Jul 15", day:"Wednesday", primary:"Captain Yawanathan",       backup:"Captain Select Jeroham" },
+  { date:"Jul 19", day:"Sunday",    primary:"Captain Banqanayah",       backup:"Captain Josiah" },
+  { date:"Jul 22", day:"Wednesday", primary:"Captain Immanuel",         backup:"Captain Uri" },
+  { date:"Jul 26", day:"Sunday",    primary:"Captain Select Naam",      backup:"Captain Banqanayah" },
+  { date:"Jul 29", day:"Wednesday", primary:"Captain Select Jeroham",   backup:"Captain Uri" },
+];
+
+function groupByMonth(entries) {
+  const groups = {};
+  entries.forEach(e => {
+    const month = e.date.split(' ')[0];
+    if (!groups[month]) groups[month] = [];
+    groups[month].push(e);
+  });
+  return groups;
+}
+
+function render() {
+  const container = document.getElementById('schedule');
+  const groups = groupByMonth(data);
+  container.innerHTML = '';
+
+  Object.entries(groups).forEach(([month, entries], i) => {
+    const div = document.createElement('div');
+    div.className = 'month-group';
+    div.style.animationDelay = (0.1 + i * 0.1) + 's';
+
+    div.innerHTML = `<div class="month-label">${monthFull(month)}</div>`;
+
+    entries.forEach(e => {
+      const dayClass = e.day.toLowerCase();
+      const num = e.date.split(' ')[1];
+      div.innerHTML += `
+        <div class="card ${dayClass}" data-day="${dayClass}">
+          <div class="date-block">
+            <div class="date-num">${num}</div>
+            <span class="day-badge">${e.day.slice(0,3)}</span>
+          </div>
+          <div class="role-col">
+            <div class="role-label">Primary</div>
+            <span class="captain-name primary-name">${e.primary}</span>
+          </div>
+          <div class="role-col">
+            <div class="role-label">Backup</div>
+            <span class="captain-name backup-name">${e.backup}</span>
+          </div>
+        </div>`;
+    });
+
+    container.appendChild(div);
+  });
+}
+
+function monthFull(m) {
+  return { May:'May 2025', Jun:'June 2025', Jul:'July 2025' }[m] || m;
+}
+
+function filter(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (type === 'all' || card.dataset.day === type) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Hide empty month groups
+  document.querySelectorAll('.month-group').forEach(g => {
+    const visible = g.querySelectorAll('.card:not(.hidden)').length;
+    g.style.display = visible ? '' : 'none';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
